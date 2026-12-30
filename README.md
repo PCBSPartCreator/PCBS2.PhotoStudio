@@ -1,5 +1,3 @@
-# PCBS2.PhotoStudio
-
 ![Camera on an orange background](src/Resources/Banner.png)
 
 ## Project Overview
@@ -26,7 +24,7 @@ PCBS2.PhotoStudio is a native addon for PCBS2.XPL. It moves the game's own camer
 
 ## Requirements
 
-- PC Building Simulator 2 (developed against version 1.18.01, Epic Games Store, 64-bit)
+- PC Building Simulator 2
 - PCBS2.XPL 1.0.6 or later: https://github.com/PCBSPartCreator/PCBS2.XPL
 
 ## Installation
@@ -199,7 +197,7 @@ Open `PCBS2.PhotoStudio.sln` and build `Release|x64` or `Debug|x64`. The project
 msbuild src\PCBS2.PhotoStudio.vcxproj -p:Configuration=Release -p:Platform=x64
 ```
 
-The DLL is written to `build\Release` or `build\Debug`. `PCBS2.PhotoStudio.Tests.exe` in the same folder checks the parts that do not need the game: camera motion, camera paths, video encoding, panel, configuration, camera positions and translations.
+The DLL is written to `build\Release` or `build\Debug`.
 
 ## Dependencies
 
@@ -248,13 +246,17 @@ For a bug report, set `VerboseLogging=true`, repeat the problem and attach the l
 
 ## Credits
 
-- PCBS2.PhotoStudio and its pause menu banner by anonymus637
-- PCBS2.XPL by anonymus637 provides the addon interface and the hook service
+- **[PCBS2.XPL](https://github.com/PCBSPartCreator/PCBS2.XPL)** by anonymus637 - loads this addon and provides the hook service [(MIT)](src/External/LICENSE-PCBS2.XPL.txt)
 
-## License
+Licensed under the [GNU General Public License v3.0](LICENSE). Copyright © 2026 anonymus637.
 
-Copyright (C) 2026 anonymus637
+This is an unofficial fan project. It is not affiliated with or endorsed by the developers or publisher of PC Building Simulator 2 or by any hardware manufacturer. No game files are included.
 
-PCBS2.PhotoStudio is licensed under the GNU General Public License v3.0. The full text is in the file [LICENSE](LICENSE). `src/External/xpl_api.h` comes from PCBS2.XPL and is available under the MIT License.
+---
 
-This is an unofficial fan project. It is not affiliated with or endorsed by the developers or publisher of PC Building Simulator 2. No game files are included.
+<div align="center">
+
+**Made with ❤️ by anonymus637**  
+<sub>Parts of this project and its documentation were created with the help of AI.</sub>
+
+</div>
