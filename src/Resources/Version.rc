@@ -1,0 +1,35 @@
+#pragma code_page(65001)
+#include <winver.h>
+#include "Core/Version.h"
+
+BANNER RCDATA "Banner.png"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION PHOTOSTUDIO_VERSION_NUMBER
+PRODUCTVERSION PHOTOSTUDIO_VERSION_NUMBER
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "anonymus637"
+            VALUE "Comments", "Adds a photo studio with a free camera, high-resolution photos and videos to PC Building Simulator 2."
+            VALUE "FileDescription", "Photo studio for PC Building Simulator 2"
+            VALUE "FileVersion", PHOTOSTUDIO_VERSION
+            VALUE "InternalName", PHOTOSTUDIO_NAME
+            VALUE "LegalCopyright", "Copyright © 2026 by anonymus637"
+            VALUE "OriginalFilename", "PCBS2.PhotoStudio.dll"
+            VALUE "ProductName", PHOTOSTUDIO_NAME
+            VALUE "ProductVersion", PHOTOSTUDIO_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

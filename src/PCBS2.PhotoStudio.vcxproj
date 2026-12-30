@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{83694ADB-F42D-407E-BAD2-351CF8851C8D}</ProjectGuid>
+    <ProjectName>PCBS2.PhotoStudio</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildProjectDirectory)\..\build\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\build\obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <TargetName>PCBS2.PhotoStudio</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ExceptionHandling>false</ExceptionHandling>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;_HAS_EXCEPTIONS=0;_USE_STD_VECTOR_ALGORITHMS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <DelayLoadDLLs>mfplat.dll;mfreadwrite.dll</DelayLoadDLLs>
+      <AdditionalDependencies>delayimp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <Optimization>MinSpace</Optimization>
+      <FavorSizeOrSpeed>Size</FavorSizeOrSpeed>
+      <StringPooling>true</StringPooling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <AdditionalOptions>/Brepro %(AdditionalOptions)</AdditionalOptions>
+      <IgnoreSpecificDefaultLibraries>libucrt.lib</IgnoreSpecificDefaultLibraries>
+      <AdditionalDependencies>ucrt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="Camera\CameraPath.h" />
+    <ClInclude Include="Camera\FreeCamera.h" />
+    <ClInclude Include="Capture\Photo.h" />
+    <ClInclude Include="Capture\Video.h" />
+    <ClInclude Include="Core\Bookmarks.h" />
+    <ClInclude Include="Core\Config.h" />
+    <ClInclude Include="Core\Files.h" />
+    <ClInclude Include="Core\Keyboard.h" />
+    <ClInclude Include="Core\Log.h" />
+    <ClInclude Include="Core\Math.h" />
+    <ClInclude Include="Core\PhotoStudio.h" />
+    <ClInclude Include="Core\Session.h" />
+    <ClInclude Include="Core\Version.h" />
+    <ClInclude Include="Effects\Effects.h" />
+    <ClInclude Include="Effects\FocusGuide.h" />
+    <ClInclude Include="Effects\Lights.h" />
+    <ClInclude Include="External\xpl_api.h" />
+    <ClInclude Include="Game\Game.h" />
+    <ClInclude Include="Game\Hooks.h" />
+    <ClInclude Include="Game\Il2Cpp.h" />
+    <ClInclude Include="UI\Guides.h" />
+    <ClInclude Include="UI\NativeUi.h" />
+    <ClInclude Include="UI\Panel.h" />
+    <ClInclude Include="UI\PauseMenu.h" />
+    <ClInclude Include="UI\Texts.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="Camera\CameraPath.cpp" />
+    <ClCompile Include="Camera\FreeCamera.cpp" />
+    <ClCompile Include="Camera\PathEditor.cpp" />
+    <ClCompile Include="Capture\Capture.cpp" />
+    <ClCompile Include="Capture\Photo.cpp" />
+    <ClCompile Include="Capture\Video.cpp" />
+    <ClCompile Include="Core\Bookmarks.cpp" />
+    <ClCompile Include="Core\Config.cpp" />
+    <ClCompile Include="Core\Files.cpp" />
+    <ClCompile Include="Core\Keyboard.cpp" />
+    <ClCompile Include="Core\Log.cpp" />
+    <ClCompile Include="Core\PhotoStudio.cpp" />
+    <ClCompile Include="Effects\Effects.cpp" />
+    <ClCompile Include="Effects\FocusGuide.cpp" />
+    <ClCompile Include="Effects\Lights.cpp" />
+    <ClCompile Include="Game\Game.cpp" />
+    <ClCompile Include="Game\Hooks.cpp" />
+    <ClCompile Include="Game\Il2Cpp.cpp" />
+    <ClCompile Include="UI\Guides.cpp" />
+    <ClCompile Include="UI\NativeUi.cpp" />
+    <ClCompile Include="UI\Overlay.cpp" />
+    <ClCompile Include="UI\Pages.cpp" />
+    <ClCompile Include="UI\Panel.cpp" />
+    <ClCompile Include="UI\PauseMenu.cpp" />
+    <ClCompile Include="UI\Texts.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resources\Version.rc" />
+    <Image Include="Resources\Banner.png" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
